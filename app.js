@@ -139,3 +139,6 @@ window.resetData=()=>{if(!confirm('Reset all data to the demo set?'))return;db=s
 window.exportCSV=key=>{const c=CFG[key],rows=[c.cols.map(x=>x[1]).join(',')].concat(db[key].map(r=>c.cols.map(x=>'"'+String(r[x[0]]??'').replace(/"/g,'""')+'"').join(',')));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download=key+'.csv';a.click();URL.revokeObjectURL(a.href)};/* ---------- Start: login first, no hero ---------- */
 if(session&&USERS[session.username])showApp();else showLogin();
+
+/* Start directly from the dashboard: no hero page and no login gate on first load. Logout still returns to the login screen. */
+if(!session||!USERS[session.username]){session={username:'admin',name:'Administrator',role:'admin',label:'Admin'};sessionStorage.setItem('optician-session',JSON.stringify(session));view='dashboard';showApp();}
